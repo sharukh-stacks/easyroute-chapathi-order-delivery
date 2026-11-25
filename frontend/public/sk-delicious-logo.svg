@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72" role="img" aria-labelledby="title desc">
+  <title id="title">S.K.'s Delicious</title>
+  <desc id="desc">Half-cooked chapathi product brand</desc>
+  <circle cx="36" cy="36" r="29" fill="#8b2119" stroke="#efbd3d" stroke-width="2"/>
+  <circle cx="36" cy="36" r="18" fill="#f2c44d"/>
+  <path d="M23 37c4-10 21-14 27-4 3 6-2 13-9 14-8 2-18-2-18-10Z" fill="#d99735" stroke="#7a2a18" stroke-width="1.5"/>
+  <circle cx="31" cy="34" r="1.6" fill="#7a2a18"/><circle cx="41" cy="31" r="1.5" fill="#7a2a18"/><circle cx="45" cy="39" r="1.4" fill="#7a2a18"/><circle cx="34" cy="43" r="1.3" fill="#7a2a18"/>
+  <text x="78" y="31" fill="#741d17" font-family="Georgia,serif" font-size="23" font-weight="700">S.K.'s</text>
+  <text x="151" y="31" fill="#741d17" font-family="Arial,sans-serif" font-size="18" font-weight="800" letter-spacing=".8">DELICIOUS</text>
+  <path d="M78 40h221" stroke="#d7ad50" stroke-width="1"/>
+  <text x="79" y="56" fill="#665548" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">HALF-COOKED CHAPATHI</text>
+</svg>

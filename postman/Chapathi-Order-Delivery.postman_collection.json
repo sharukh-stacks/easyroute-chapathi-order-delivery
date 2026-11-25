@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "Chapathi Order and Delivery API",
+    "description": "Starter requests for local development. Set baseUrl and copy the login token to token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "orderId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Public", "item": [
+      { "name": "Ordering information", "request": { "method": "GET", "url": "{{baseUrl}}/ordering-info" } },
+      { "name": "Register customer", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"shop@example.com\",\n  \"password\": \"change-this-password\",\n  \"contactName\": \"Shop Owner\",\n  \"phone\": \"9876543210\",\n  \"shopName\": \"Sample Grocery\",\n  \"addressLine1\": \"1 Main Road\",\n  \"addressLine2\": \"\",\n  \"city\": \"Bengaluru\",\n  \"postalCode\": \"560001\"\n}" }, "url": "{{baseUrl}}/auth/register" } },
+      { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"your-local-password\"\n}" }, "url": "{{baseUrl}}/auth/login" } }
+    ] },
+    { "name": "Catalog and customer", "item": [
+      { "name": "Active products", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/products" } },
+      { "name": "My orders", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/orders" } },
+      { "name": "Place order", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"items\": [{ \"productId\": 1, \"quantity\": 10 }]\n}" }, "url": "{{baseUrl}}/orders" } }
+    ] },
+    { "name": "Administrator", "item": [
+      { "name": "All orders", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/orders" } },
+      { "name": "Pending registrations", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/users/pending" } }
+    ] }
+  ]
+}

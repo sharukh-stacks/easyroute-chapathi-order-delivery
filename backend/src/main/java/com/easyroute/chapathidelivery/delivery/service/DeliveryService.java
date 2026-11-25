@@ -1,0 +1,2 @@
+package com.easyroute.chapathidelivery.delivery.service;import com.easyroute.chapathidelivery.common.dto.ApiModels.*;import com.easyroute.chapathidelivery.user.domain.User;import java.util.List;
+public interface DeliveryService{DeliveryView assign(long orderId,long staffId,User admin);DeliveryView reassign(long orderId,long staffId,User admin);List<DeliveryView> all();List<DeliveryView> mine(User staff);DeliveryView detail(long orderId,User staff);DeliveryView start(long orderId,User staff);DeliveryView attempt(long orderId,AttemptRequest request,User staff);}

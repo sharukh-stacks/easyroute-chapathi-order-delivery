@@ -1,0 +1,23 @@
+# Java / Maven
+backend/target/
+*.class
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+.npm-cache/
+npm-debug.log*
+
+# Local configuration and credentials
+.env
+**/.env
+/.jwt-secret
+application-local.yml
+
+# IDE and operating-system files
+.idea/workspace.xml
+.vscode/
+Thumbs.db
+.DS_Store
+

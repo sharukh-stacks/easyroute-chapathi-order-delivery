@@ -1,0 +1,3 @@
+package com.easyroute.chapathidelivery.common.security;
+import com.easyroute.chapathidelivery.common.exception.ApiException;import com.easyroute.chapathidelivery.user.domain.User;import com.easyroute.chapathidelivery.user.repository.UserRepository;import org.springframework.http.HttpStatus;import org.springframework.security.oauth2.jwt.Jwt;import org.springframework.stereotype.Component;
+@Component public class CurrentUserService{private final UserRepository users;public CurrentUserService(UserRepository users){this.users=users;}public User from(Jwt jwt){return users.findByEmailIgnoreCase(jwt.getSubject()).orElseThrow(()->new ApiException(HttpStatus.UNAUTHORIZED,"Account not found"));}}

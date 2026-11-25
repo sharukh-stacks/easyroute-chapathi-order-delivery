@@ -1,0 +1,7 @@
+package com.easyroute.chapathidelivery.config;
+import com.easyroute.chapathidelivery.user.domain.*;import com.easyroute.chapathidelivery.user.repository.UserRepository;import org.springframework.boot.CommandLineRunner;import org.springframework.core.env.Environment;import org.springframework.security.crypto.password.PasswordEncoder;import org.springframework.stereotype.Component;
+@Component public class BootstrapAdminRunner implements CommandLineRunner{
+ private final UserRepository users;private final PasswordEncoder passwords;private final Environment env;
+ public BootstrapAdminRunner(UserRepository users,PasswordEncoder passwords,Environment env){this.users=users;this.passwords=passwords;this.env=env;}
+ @Override public void run(String... args){if(users.existsByRole(UserRole.ADMIN))return;String email=env.getProperty("BOOTSTRAP_ADMIN_EMAIL"),password=env.getProperty("BOOTSTRAP_ADMIN_PASSWORD");if(email==null||email.isBlank()||password==null||password.length()<12)throw new IllegalStateException("No ADMIN account exists. Set BOOTSTRAP_ADMIN_EMAIL and BOOTSTRAP_ADMIN_PASSWORD (at least 12 characters) for the first startup.");if(users.existsByEmailIgnoreCase(email))throw new IllegalStateException("The bootstrap email is already in use by a non-admin account.");users.save(new User(email,passwords.encode(password),UserRole.ADMIN,AccountStatus.ACTIVE,"System Administrator","Not provided"));System.out.println("Created the initial administrator account from environment configuration.");}
+}

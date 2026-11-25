@@ -1,0 +1,2 @@
+package com.easyroute.chapathidelivery.settings.service;import com.easyroute.chapathidelivery.common.dto.ApiModels.*;import com.easyroute.chapathidelivery.user.domain.User;
+public interface BusinessSettingsService{OrderingInfo orderingInfo();SettingsView get();SettingsView update(SettingsRequest request,User actor);SettingsView addWeekday(ClosedWeekdayRequest request);void removeWeekday(int day);SettingsView addDate(ClosedDateRequest request);void removeDate(long id);}
