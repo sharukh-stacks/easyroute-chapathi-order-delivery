@@ -31,7 +31,7 @@ This free arrangement is for learning and demos, not dependable business operati
    - `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`: values from Neon.
    - `BOOTSTRAP_ADMIN_EMAIL`: the administrator email to use for first startup.
    - `BOOTSTRAP_ADMIN_PASSWORD`: a new unique password of at least 12 characters. Keep it in a password manager.
-   - `JWT_SECRET`: Render generates this automatically. Do not rotate it casually; changing it signs out existing sessions.
+   - `JWT_SECRET`: Generate a Base64 secret locally with PowerShell: `[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))`. Paste it only into Render's secret field. Do not rotate it casually; changing it signs out existing sessions.
 5. Create the Blueprint and wait for the first deploy. On first startup, Spring Boot applies migrations and creates the initial admin if the database has no admin yet.
 6. Open the service's `onrender.com` URL. The public landing/sign-in page is reachable by anyone with the link. Customers can register; an admin must approve new registrations.
 7. Sign in as the bootstrap administrator, add/activate products, and configure the ordering schedule.
