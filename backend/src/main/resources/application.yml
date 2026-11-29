@@ -19,7 +19,7 @@ spring:
     time-zone: Asia/Kolkata
 
 server:
-  port: ${SERVER_PORT:8081}
+  port: ${PORT:${SERVER_PORT:8081}}
 
 app:
   security:

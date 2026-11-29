@@ -109,3 +109,7 @@ The [database schema guide](docs/DATABASE_SCHEMA.md) explains the tables and for
 ## Security and deployment notes
 
 Passwords are hashed with BCrypt and never returned by APIs. JWT tokens are stored in browser session storage and expire after 60 minutes by default. Change the token lifetime and use HTTPS, secure deployment secrets, database backups, and a production CORS origin before deploying to a public environment. Never commit real passwords or signing keys.
+
+## Public demo deployment
+
+See [DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) for the Docker, Render, Neon Postgres, and GitHub auto-deploy setup, environment variables, first-admin bootstrap, CI/CD workflow, free-tier limitations, and custom-domain steps.
