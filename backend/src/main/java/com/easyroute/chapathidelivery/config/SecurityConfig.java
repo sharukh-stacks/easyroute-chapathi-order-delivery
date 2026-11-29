@@ -45,7 +45,11 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/ordering-info").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/delivery/**").hasRole("DELIVERY_STAFF")
-                        .anyRequest().authenticated())
+                        .requestMatchers("/api/**").authenticated()
+                        // The Angular app and its client-side routes are served by Spring Boot.
+                        // Keep the UI public so users can reach the sign-in and registration pages;
+                        // protected data operations remain secured under /api/** above.
+                        .anyRequest().permitAll())
                 .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())))
                 .build();
     }
