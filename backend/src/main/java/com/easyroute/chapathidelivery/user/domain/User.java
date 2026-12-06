@@ -68,6 +68,10 @@ public class User implements UserDetails {
     }
 
     public void setAccountStatus(AccountStatus accountStatus) { this.accountStatus = accountStatus; }
+    public void changePasswordHash(String newPasswordHash) {
+        this.passwordHash = newPasswordHash;
+        this.updatedAt = Instant.now();
+    }
     public Long getId() { return id; }
     public String getEmail() { return email; }
     public String getPasswordHash() { return passwordHash; }

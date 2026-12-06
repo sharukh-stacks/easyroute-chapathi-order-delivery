@@ -15,5 +15,6 @@ public class AuthController {
     public AuthController(AuthService auth,UserRepository users){this.auth=auth;this.users=users;}
     @PostMapping("/register") public RegistrationResponse register(@Valid @RequestBody RegisterRequest request){return auth.register(request);}
     @PostMapping("/login") public AuthResponse login(@Valid @RequestBody LoginRequest request){return auth.login(request);}
+    @PostMapping("/change-password") public MessageResponse changePassword(@AuthenticationPrincipal Jwt jwt,@Valid @RequestBody ChangePasswordRequest request){return auth.changePassword(users.findByEmailIgnoreCase(jwt.getSubject()).orElseThrow(()->new ApiException(HttpStatus.UNAUTHORIZED,"Account not found")),request);}
     @GetMapping("/me") public UserView me(@AuthenticationPrincipal Jwt jwt){return auth.profile(users.findByEmailIgnoreCase(jwt.getSubject()).orElseThrow(()->new ApiException(HttpStatus.UNAUTHORIZED,"Account not found")));}
 }

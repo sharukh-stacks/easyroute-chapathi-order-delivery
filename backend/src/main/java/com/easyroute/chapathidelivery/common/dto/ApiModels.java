@@ -26,6 +26,10 @@ public final class ApiModels {
             @NotBlank @Size(max=32) String phone,@NotBlank @Size(max=200) String addressLine1,
             @Size(max=200) String addressLine2,@NotBlank @Size(max=100) String city,@NotBlank @Size(max=20) String postalCode) { }
     public record ApproveRequest(Long existingCustomerId) { }
+    public record ChangePasswordRequest(@NotBlank String currentPassword, @NotBlank @Size(min=10,max=72) String newPassword) { }
+    public record MessageResponse(String message) { }
+    public record AccountView(long id,String email,String role,String status,String contactName,String shopName) { }
+    public record PasswordResetResponse(long userId,String email,String temporaryPassword,String message) { }
     public record StaffCreateRequest(@Email @NotBlank String email,@NotBlank @Size(min=10,max=72) String password,
             @NotBlank String contactName,@NotBlank String phone) { }
     public record ProductRequest(@NotBlank @Size(max=40) String productCode,@NotBlank @Size(max=160) String name,

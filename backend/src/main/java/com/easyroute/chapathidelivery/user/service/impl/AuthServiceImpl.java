@@ -31,6 +31,14 @@ public class AuthServiceImpl implements AuthService {
         User user=users.findByEmailIgnoreCase(r.email()).orElseThrow(()->new ApiException(HttpStatus.UNAUTHORIZED,"Invalid credentials"));
         return new AuthResponse(jwt.createToken(user),jwt.getExpirationMinutes(),user.getEmail(),user.getRole().name(),user.getAccountStatus().name());
     }
+    @Override @Transactional
+    public MessageResponse changePassword(User signedIn, ChangePasswordRequest r){
+        User user=users.findById(signedIn.getId()).orElseThrow(()->new ApiException(HttpStatus.UNAUTHORIZED,"Account not found"));
+        if(!passwords.matches(r.currentPassword(),user.getPasswordHash())) throw new ApiException(HttpStatus.BAD_REQUEST,"Current password is incorrect");
+        if(user.getRole()==UserRole.ADMIN&&r.newPassword().length()<12) throw new ApiException(HttpStatus.BAD_REQUEST,"Administrator passwords must be at least 12 characters");
+        user.changePasswordHash(passwords.encode(r.newPassword()));
+        return new MessageResponse("Password changed. Use your new password the next time you sign in.");
+    }
     @Override @Transactional(readOnly=true) public UserView profile(User user){
         Customer c=user.getCustomer(); return new UserView(user.getId(),user.getEmail(),user.getRole().name(),user.getAccountStatus().name(),user.getContactName(),user.getPhone(),c==null?null:c.getId(),c==null?null:c.getShopName(),user.getRequestedShopName(),c==null?user.getRequestedAddressLine1():c.getAddressLine1(),c==null?user.getRequestedCity():c.getCity(),c==null?user.getRequestedPostalCode():c.getPostalCode());
     }

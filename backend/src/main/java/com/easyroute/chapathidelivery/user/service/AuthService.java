@@ -5,4 +5,5 @@ public interface AuthService {
     RegistrationResponse register(RegisterRequest request);
     AuthResponse login(LoginRequest request);
     UserView profile(User user);
+    MessageResponse changePassword(User user, ChangePasswordRequest request);
 }
