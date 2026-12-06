@@ -11,7 +11,8 @@ import java.util.List;
 public final class ApiModels {
     private ApiModels() { }
     public record RegisterRequest(@Email @NotBlank String email, @NotBlank @Size(min=10,max=72) String password,
-            @NotBlank @Size(max=120) String contactName, @NotBlank @Size(max=32) String phone,
+            @NotBlank @Size(max=120) String contactName,
+            @NotBlank @Pattern(regexp="\\d{10}", message="Enter a valid 10-digit mobile number") String phone,
             @NotBlank @Size(max=160) String shopName, @NotBlank @Size(max=200) String addressLine1,
             @Size(max=200) String addressLine2, @NotBlank @Size(max=100) String city,
             @NotBlank @Size(max=20) String postalCode) { }
