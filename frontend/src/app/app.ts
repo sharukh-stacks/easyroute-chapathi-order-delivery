@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { timeout } from 'rxjs';
 import { environment } from './environment';
+import { HttpRefresh } from './http-refresh';
 
 type Role = 'CUSTOMER' | 'ADMIN' | 'DELIVERY_STAFF';
 interface User { id:number; email:string; role:Role; status:string; contactName:string; phone:string; customerId:number|null; shopName:string|null; requestedShopName:string|null; requestedAddress:string|null; requestedCity:string|null; requestedPostalCode:string|null; }
@@ -18,9 +19,7 @@ interface OrderingInfo { cutoffTime:string; timeZone:string; open:boolean; nextD
 interface Account { id:number; email:string; role:Role; status:string; contactName:string; shopName:string|null; }
 interface Payment { id:number; amount:number; method:string; status:string; referenceNumber:string|null; collectedAt:string; collectedBy:string; }
 
-// Angular 22 defaults to OnPush; this component keeps its state in plain fields updated from HTTP
-// callbacks, so it must be checked eagerly whenever change detection runs (see auth.interceptor.ts).
-@Component({ selector:'app-root', standalone:true, imports:[FormsModule,CommonModule], templateUrl:'./app.html', styleUrl:'./app.scss', changeDetection:ChangeDetectionStrategy.Eager })
+@Component({ selector:'app-root', standalone:true, imports:[FormsModule,CommonModule], templateUrl:'./app.html', styleUrl:'./app.scss' })
 export class App implements OnInit {
   readonly Object=Object; readonly sum=(a:number,b:number)=>a+b; readonly active=(p:Product)=>p.active;
   readonly api = environment.apiUrl;
@@ -31,7 +30,8 @@ export class App implements OnInit {
   staffForm:any={email:'',password:'',contactName:'',phone:''}; closedDate=''; weekday=7; paymentFor:Record<number,any>={}; paymentData:any={amount:0,method:'CASH',referenceNumber:'',notes:''}; selectedPayment:Payment[]=[];
   editingShop:number|null=null; shopForm:any={shopName:'',contactName:'',phone:'',addressLine1:'',addressLine2:'',city:'',postalCode:''};
   passwordForm={currentPassword:'',newPassword:'',confirmPassword:''}; accounts:Account[]=[]; resetResult:{email:string;temporaryPassword:string}|null=null;
-  constructor(private http:HttpClient){}
+  // Zoneless + OnPush (Angular 22 default): re-render after every HTTP call completes. See http-refresh.ts.
+  constructor(private http:HttpClient, cdr:ChangeDetectorRef, refresh:HttpRefresh){refresh.completed.subscribe(()=>cdr.markForCheck());}
   ngOnInit(){this.loadOrdering();const token=sessionStorage.getItem('chapathi_token');if(token)this.http.get<User>(`${this.api}/auth/me`).subscribe({next:u=>{this.user=u;this.loadDashboard();},error:()=>this.logout(false)});}
   private call<T>(method:string,path:string,body?:unknown,ok?:(value:T)=>void,form?:'login'|'registration'){this.loading=true;if(form==='login')this.loginLoading=true;if(form==='registration')this.registrationLoading=true;this.error='';this.message='';const finish=()=>{this.loading=false;if(form==='login')this.loginLoading=false;if(form==='registration')this.registrationLoading=false;};this.http.request<T>(method,`${this.api}${path}`,body===undefined?{}:{body}).pipe(timeout(30000)).subscribe({next:v=>{finish();ok?.(v);},error:e=>{finish();this.error=e?.name==='TimeoutError'?'The server took too long to respond. Check that the backend and database are running, then try again.':e?.error?.message||'The request could not be completed.';}});}
   login(){this.call<any>('POST','/auth/login',{email:this.email,password:this.password},r=>{sessionStorage.setItem('chapathi_token',r.token);this.http.get<User>(`${this.api}/auth/me`).subscribe({next:u=>{this.user=u;this.message='Welcome back.';this.loadDashboard();},error:()=>this.logout(false)});},'login');}

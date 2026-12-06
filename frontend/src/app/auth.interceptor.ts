@@ -1,17 +1,17 @@
 import { HttpInterceptorFn } from '@angular/common/http';
-import { ApplicationRef, inject } from '@angular/core';
+import { inject } from '@angular/core';
 import { finalize } from 'rxjs';
 import { environment } from './environment';
+import { HttpRefresh } from './http-refresh';
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
-  const appRef = inject(ApplicationRef);
+  const refresh = inject(HttpRefresh);
   const token = sessionStorage.getItem('chapathi_token');
   const authorizedRequest = token && request.url.startsWith(environment.apiUrl)
     ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
     : request;
 
-  // This app runs zoneless (no zone.js), so Angular does not re-render after HTTP
-  // responses on its own. Refresh the view once each call finishes, after the
-  // component's subscribe callbacks have updated its fields.
-  return next(authorizedRequest).pipe(finalize(() => setTimeout(() => appRef.tick())));
+  // finalize runs after the caller's next/error callbacks, so the component has already
+  // updated its fields when it is told to re-render.
+  return next(authorizedRequest).pipe(finalize(() => refresh.completed.next()));
 };
