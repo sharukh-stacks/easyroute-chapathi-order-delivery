@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -18,7 +18,9 @@ interface OrderingInfo { cutoffTime:string; timeZone:string; open:boolean; nextD
 interface Account { id:number; email:string; role:Role; status:string; contactName:string; shopName:string|null; }
 interface Payment { id:number; amount:number; method:string; status:string; referenceNumber:string|null; collectedAt:string; collectedBy:string; }
 
-@Component({ selector:'app-root', standalone:true, imports:[FormsModule,CommonModule], templateUrl:'./app.html', styleUrl:'./app.scss' })
+// Angular 22 defaults to OnPush; this component keeps its state in plain fields updated from HTTP
+// callbacks, so it must be checked eagerly whenever change detection runs (see auth.interceptor.ts).
+@Component({ selector:'app-root', standalone:true, imports:[FormsModule,CommonModule], templateUrl:'./app.html', styleUrl:'./app.scss', changeDetection:ChangeDetectionStrategy.Eager })
 export class App implements OnInit {
   readonly Object=Object; readonly sum=(a:number,b:number)=>a+b; readonly active=(p:Product)=>p.active;
   readonly api = environment.apiUrl;
